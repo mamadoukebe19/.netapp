@@ -1,0 +1,180 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "OpenShift .NET App";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OpenShift .NET App</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 3rem 3.5rem;
+      max-width: 640px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @@keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #ee0979, #ff6a00);
+      border-radius: 999px;
+      padding: 0.3rem 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-box {
+      background: rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .info-box .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 0.3rem;
+    }
+
+    .info-box .value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #a78bfa;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #7c3aed, #2563eb);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(124,58,237,0.55);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">🚀 Running on OpenShift</span>
+    <h1>Hello from .NET 8</h1>
+    <p>A modern ASP.NET Core Razor Pages application, containerized and deployed on Red Hat OpenShift.</p>
+
+    <div class="pills">
+      <span class="pill">.NET 8</span>
+      <span class="pill">Razor Pages</span>
+      <span class="pill">OpenShift</span>
+      <span class="pill">Docker</span>
+      <span class="pill">Non-root</span>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="label">Environment</div>
+        <div class="value">@(Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production")</div>
+      </div>
+      <div class="info-box">
+        <div class="label">Machine</div>
+        <div class="value">@Environment.MachineName</div>
+      </div>
+      <div class="info-box">
+        <div class="label">Framework</div>
+        <div class="value">@System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription</div>
+      </div>
+      <div class="info-box">
+        <div class="label">OS</div>
+        <div class="value">@System.Runtime.InteropServices.RuntimeInformation.OSDescription</div>
+      </div>
+    </div>
+
+    <a class="btn" href="https://docs.openshift.com" target="_blank">OpenShift Docs →</a>
+  </div>
+
+  <footer>Built with ❤️ for OpenShift Training</footer>
+</body>
+</html>
